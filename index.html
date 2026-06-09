@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mastery Roadmap">
+<meta name="description" content="A complete intellectual curriculum to reach Sahil Adeem's level — 9 pillars, 1 hour a day.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Sahil Adeem Mastery Roadmap</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0D0D;
+    --bg2: #111111;
+    --bg3: #141414;
+    --bg4: #1a1a1a;
+    --border: #2a2a2a;
+    --border2: #222222;
+    --gold: #C8961E;
+    --gold-dim: #C8961E44;
+    --gold-faint: #C8961E0A;
+    --text: #E8DCC8;
+    --text2: #C8B898;
+    --text3: #8a7a5a;
+    --text4: #5a4a3a;
+    --text5: #7a6a52;
+    --green-bg: #1a4a1a; --green-border: #2ECC71; --green-text: #7ddb8a; --green-badge: #27AE60;
+    --blue-bg: #1a2a4a; --blue-border: #3498DB; --blue-text: #74b4e8; --blue-badge: #2980B9;
+    --purple-bg: #3a1a4a; --purple-border: #9B59B6; --purple-text: #c08de0; --purple-badge: #8E44AD;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0D0D0D 0%, #1a1508 50%, #0D0D0D 100%);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 48px 24px 36px;
+    text-align: center;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 15% 50%, #C8961E08 0%, transparent 55%),
+      radial-gradient(circle at 85% 50%, #1B6CA808 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-size: 11px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px; position: relative;
+  }
+  .header h1 {
+    font-size: clamp(24px, 5vw, 42px);
+    font-weight: normal;
+    color: #F5E6C8;
+    margin: 0 0 10px;
+    line-height: 1.25;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+  .header-sub {
+    color: var(--text3); font-size: 14px; letter-spacing: 0.5px;
+    position: relative;
+  }
+  .phase-strip {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 6px; margin-top: 28px; position: relative;
+  }
+  .phase-pill {
+    font-size: 9px; letter-spacing: 2px; padding: 3px 9px;
+    border: 1px solid var(--gold-dim); color: rgba(200,150,30,0.6);
+    border-radius: 2px; font-family: Georgia, serif;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; overflow-x: auto; gap: 2px;
+    padding: 10px 16px; scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    background: none; border: 1px solid transparent;
+    color: var(--text4); font-family: Georgia, serif;
+    font-size: 12px; letter-spacing: 0.5px;
+    padding: 7px 14px; border-radius: 6px;
+    cursor: pointer; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text2); background: var(--bg3); }
+  .nav-btn.active {
+    color: var(--text); background: var(--bg3);
+    border-color: var(--border); font-weight: normal;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── PILLAR GRID ── */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 0;
+  }
+  .pillar-btn {
+    background: linear-gradient(135deg, var(--bg3), var(--bg2));
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 16px;
+    cursor: pointer; text-align: left;
+    transition: all 0.2s; color: var(--text2);
+    position: relative; overflow: hidden;
+    font-family: Georgia, serif;
+  }
+  .pillar-btn:hover { border-color: #3a3a3a; color: var(--text); }
+  .pillar-btn.open {
+    border-color: var(--open-color, #888);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--open-color, #888) 12%, transparent),
+      color-mix(in srgb, var(--open-color, #888) 6%, transparent));
+    color: var(--text);
+  }
+  .pillar-top-line {
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--open-color, #888), transparent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .pillar-btn.open .pillar-top-line { opacity: 1; }
+  .pillar-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+  .pillar-phase {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .pillar-title { font-size: 13px; line-height: 1.45; }
+
+  /* ── EXPANDED DETAIL ── */
+  .detail-wrap {
+    margin-top: 14px; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--detail-color, #888);
+    background: linear-gradient(135deg, var(--bg3), #0f0f0f);
+    animation: slideDown 0.22s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .detail-header {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--detail-color-dim, #333);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .detail-icon { font-size: 32px; }
+  .detail-eyebrow {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .detail-title { font-size: 20px; color: #F5E6C8; }
+
+  /* ── TIER TABS ── */
+  .tier-tabs {
+    display: flex; border-bottom: 1px solid rgba(128,128,128,0.15);
+    padding: 0 20px;
+  }
+  .tier-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 14px 18px 12px;
+    font-size: 12px; letter-spacing: 1px;
+    font-family: Georgia, serif;
+    color: var(--text4);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s; margin-bottom: -1px;
+  }
+  .tier-btn.active { border-bottom-color: var(--tier-color, #888); color: var(--tier-text, #aaa); }
+  .tier-btn:hover:not(.active) { color: var(--text3); }
+
+  /* ── BOOKS ── */
+  .books-wrap { padding: 20px; }
+  .book-item {
+    border-radius: 8px; padding: 16px 18px;
+    margin-bottom: 10px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: all 0.15s;
+  }
+  .book-num {
+    color: #fff; border-radius: 4px;
+    padding: 3px 8px; font-size: 10px; letter-spacing: 1px;
+    min-width: 28px; text-align: center;
+    margin-top: 2px; flex-shrink: 0;
+    font-family: Georgia, serif;
+  }
+  .book-title-text {
+    font-size: 15px; color: #F5E6C8;
+    margin-bottom: 3px; font-style: italic; line-height: 1.4;
+  }
+  .book-author-text {
+    font-size: 12px; margin-bottom: 6px; letter-spacing: 0.3px;
+  }
+  .book-note-text {
+    font-size: 12px; color: var(--text5); line-height: 1.55; letter-spacing: 0.2px;
+  }
+  .book-note-text::before { content: '↳ '; }
+
+  /* ── TIER TIP ── */
+  .tier-tip {
+    margin-top: 14px; padding: 12px 16px;
+    background: #0a0a0a; border-radius: 6px;
+    border: 1px dashed var(--border);
+  }
+  .tier-tip-label {
+    font-size: 10px; color: var(--text4);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tier-tip-text { font-size: 13px; color: var(--text5); line-height: 1.65; }
+
+  /* ── ROADMAP PANEL ── */
+  .roadmap-intro {
+    font-size: 14px; color: var(--text3); line-height: 1.7;
+    margin-bottom: 28px; padding: 14px 18px;
+    border-left: 2px solid var(--gold-dim);
+    background: var(--gold-faint); border-radius: 0 6px 6px 0;
+  }
+  .daily-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; margin-bottom: 24px;
+  }
+  .daily-card h2 {
+    font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px; font-weight: normal;
+  }
+  .time-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 10px 0; border-bottom: 1px solid var(--border2);
+  }
+  .time-row:last-child { border-bottom: none; }
+  .time-slot {
+    font-size: 11px; color: var(--text4); min-width: 72px;
+    padding-top: 2px; flex-shrink: 0; letter-spacing: 0.3px;
+  }
+  .time-desc { font-size: 13px; color: var(--text3); line-height: 1.6; }
+  .time-desc strong { color: var(--text2); font-weight: normal; }
+
+  .section-heading {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin: 28px 0 14px;
+  }
+  .phases-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px; margin-bottom: 28px;
+  }
+  .phase-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px;
+  }
+  .phase-card-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text4); margin-bottom: 5px;
+  }
+  .phase-card-title {
+    font-size: 15px; color: var(--text); margin-bottom: 4px;
+  }
+  .phase-card-dur {
+    font-size: 12px; color: var(--text4); margin-bottom: 14px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border2);
+  }
+  .phase-row {
+    font-size: 12px; color: var(--text3); padding: 5px 0;
+    border-bottom: 1px solid var(--border2); line-height: 1.55;
+  }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-row strong { color: var(--text2); font-weight: normal; }
+
+  .year-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px; margin-bottom: 24px;
+  }
+  .year-card {
+    background: var(--bg4); border: 1px solid var(--border2);
+    border-radius: 8px; padding: 14px;
+  }
+  .year-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 5px;
+  }
+  .year-focus { font-size: 13px; color: var(--text); margin-bottom: 4px; }
+  .year-note { font-size: 11px; color: var(--text4); line-height: 1.45; }
+
+  .golden-box {
+    padding: 18px 20px;
+    background: var(--gold-faint); border: 1px solid var(--gold-dim);
+    border-radius: 10px; margin-top: 8px;
+  }
+  .golden-box-label {
+    font-size: 11px; color: var(--gold); letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .golden-box-text { font-size: 13px; color: var(--text5); line-height: 1.75; }
+
+  /* ── SECTION INTRO (non-roadmap panels) ── */
+  .section-intro {
+    font-size: 13px; color: var(--text3); line-height: 1.65;
+    margin-bottom: 20px; padding: 12px 16px;
+    background: rgba(200,150,30,0.04); border-radius: 0 6px 6px 0;
+    border-left: 2px solid var(--gold-dim);
+  }
+
+  /* ── RESOURCES BOX ── */
+  .res-box {
+    margin-top: 18px; padding: 14px 16px;
+    background: var(--bg4); border-radius: 8px;
+    border: 1px solid var(--border2);
+  }
+  .res-box h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text4); margin-bottom: 10px; font-weight: normal;
+  }
+  .res-item {
+    font-size: 12px; color: var(--text3); padding: 4px 0;
+    border-bottom: 1px solid var(--border2); line-height: 1.55;
+  }
+  .res-item:last-child { border-bottom: none; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center; padding: 32px 20px;
+    border-top: 1px solid var(--border2);
+    color: var(--text4); font-size: 12px; letter-spacing: 0.5px;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .header { padding: 36px 18px 28px; }
+    .main { padding: 24px 14px 60px; }
+    .pillar-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pillar-btn { padding: 14px 12px; }
+    .pillar-icon { font-size: 20px; margin-bottom: 8px; }
+    .phases-grid { grid-template-columns: 1fr; }
+    .detail-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .detail-icon { font-size: 26px; }
+    .detail-title { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INSTALL BAR -->
+<div id="install-bar" style="display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#1a1508;border-bottom:1px solid #C8961E44;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <img src="icon-192.png" style="width:28px;height:28px;border-radius:6px;" alt="">
+    <span style="font-size:13px;color:#C8B898;font-family:Georgia,serif;">Install as app — works offline too</span>
+  </div>
+  <button id="install-btn" style="background:#C8961E;color:#0D0D0D;border:none;padding:7px 16px;border-radius:6px;font-size:12px;font-family:Georgia,serif;cursor:pointer;letter-spacing:0.5px;font-weight:bold;">
+    Install
+  </button>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Sahil Adeem · Master Study Roadmap</div>
+  <h1>The 9 Pillars of<br>Intellectual Mastery</h1>
+  <p class="header-sub">From Quran to Geopolitics — A Complete Curriculum · 1 Hour a Day</p>
+  <div class="phase-strip">
+    <span class="phase-pill">FOUNDATION</span>
+    <span class="phase-pill">SEERAH</span>
+    <span class="phase-pill">PSYCHOLOGY</span>
+    <span class="phase-pill">SCIENCE</span>
+    <span class="phase-pill">PHILOSOPHY</span>
+    <span class="phase-pill">HISTORY</span>
+    <span class="phase-pill">IDENTITY</span>
+    <span class="phase-pill">GEOPOLITICS</span>
+    <span class="phase-pill">RHETORIC</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-wrap">
+  <div class="nav-inner" id="nav">
+    <button class="nav-btn active" data-panel="roadmap">📋 Roadmap</button>
+    <button class="nav-btn" data-panel="quran">🕌 Quran &amp; Islam</button>
+    <button class="nav-btn" data-panel="seerah">📖 Seerah</button>
+    <button class="nav-btn" data-panel="psych">🧠 Psychology</button>
+    <button class="nav-btn" data-panel="science">🔬 Science &amp; Apologetics</button>
+    <button class="nav-btn" data-panel="phil">⚖️ Philosophy &amp; Logic</button>
+    <button class="nav-btn" data-panel="history">🏛️ Islamic History</button>
+    <button class="nav-btn" data-panel="identity">🌍 Identity &amp; Decolonization</button>
+    <button class="nav-btn" data-panel="geopolitics">🌐 Geopolitics</button>
+    <button class="nav-btn" data-panel="comm">🎙️ Speaking &amp; Rhetoric</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════════════════ ROADMAP -->
+<div class="panel active" id="panel-roadmap">
+  <p class="roadmap-intro">
+    Your master plan. Follow phase by phase — don't jump ahead. Each phase gives you the vocabulary you need for the next. At 1 hour per day, you can read roughly one good book every 3–4 weeks. This is an 18-month journey to mastery. Don't rush it.
+  </p>
+
+  <div class="daily-card">
+    <h2>Your 1-hour daily study block</h2>
+    <div class="time-row">
+      <div class="time-slot">0 – 5 min</div>
+      <div class="time-desc"><strong>Review yesterday.</strong> Flip through your notes. What did you read? What was the single key idea?</div>
+    </div>
+    <div class="time-row">
+      <div class="time-slot">5 – 35 min</div>
+      <div class="time-desc"><strong>Active reading.</strong> Read slowly. Underline key arguments. Write one question per 5 pages in the margin. Never passive.</div>
+    </div>
+    <div class="time-row">
+      <div class="time-slot">35 – 50 min</div>
+      <div class="time-desc"><strong>Write and connect.</strong> Write 100–150 words summarising what you read in your own words. Then connect it to a Quran verse or a book you've already read.</div>
+    </div>
+    <div class="time-row">
+      <div class="time-slot">50 – 60 min</div>
+      <div class="time-desc"><strong>Speak it out loud.</strong> Record a 3-minute voice note explaining today's idea as if teaching a 20-year-old. No notes. This is where Sahil Adeem's actual skill lives — in the speaking.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Phase 1 — Foundation (months 1–4)</div>
+  <div class="phases-grid">
+    <div class="phase-card">
+      <div class="phase-card-label">Pillar 1 &amp; 2</div>
+      <div class="phase-card-title">Quran &amp; Seerah</div>
+      <div class="phase-card-dur">Everything else hangs on this</div>
+      <div class="phase-row"><strong>Month 1:</strong> Read Quran cover to cover (Sahih International). Keep a reflection journal — note every question.</div>
+      <div class="phase-row"><strong>Month 2:</strong> The Sealed Nectar — read it as a leadership and psychology case study, not pious history.</div>
+      <div class="phase-row"><strong>Month 3:</strong> Introduction to Sciences of the Quran (Yasir Qadhi) — how the Quran was compiled and preserved.</div>
+      <div class="phase-row"><strong>Month 4:</strong> Man's Search for Meaning + Attached — the psychology foundation everything else connects to.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-label">Pillar 5 &amp; 6</div>
+      <div class="phase-card-title">Logic &amp; Thinking Tools</div>
+      <div class="phase-card-dur">The lens for all future reading</div>
+      <div class="phase-row"><strong>Week 1–2:</strong> Being Logical (McInerny) — master syllogisms and logical fallacies until they're instinct.</div>
+      <div class="phase-row"><strong>Week 3–4:</strong> Sophie's World — complete history of philosophy as a novel. Best entry point available.</div>
+      <div class="phase-row"><strong>Month 3:</strong> The Art of Thinking Clearly (Dobelli) — 99 cognitive errors and how to avoid them.</div>
+      <div class="phase-row"><strong>Month 4:</strong> Thank You for Arguing — the foundation of rhetoric and how to construct persuasive arguments.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Phase 2 — Integration (months 5–10)</div>
+  <div class="phases-grid">
+    <div class="phase-card">
+      <div class="phase-card-label">Pillar 3 &amp; 4</div>
+      <div class="phase-card-title">Deep Psychology &amp; Science</div>
+      <div class="phase-card-dur">Connecting Quran to the human mind</div>
+      <div class="phase-row"><strong>Month 5:</strong> Tafhim ul-Quran (Maududi) — the Quran applied to modern society, politics, governance.</div>
+      <div class="phase-row"><strong>Month 6:</strong> Thinking, Fast and Slow (Kahneman) — System 1 vs System 2 thinking. Foundational.</div>
+      <div class="phase-row"><strong>Month 7:</strong> The Body Keeps the Score — trauma, nafs, and why salah is genuinely healing for the brain.</div>
+      <div class="phase-row"><strong>Month 8:</strong> The God Delusion (Dawkins) — read the opposition cold before reading the rebuttals.</div>
+      <div class="phase-row"><strong>Month 9:</strong> The Language of God (Collins) — the rebuttal from an elite scientist, not a preacher.</div>
+      <div class="phase-row"><strong>Month 10:</strong> Behave (Sapolsky) — the most comprehensive single-volume book on human nature.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-label">Pillar 7 &amp; 8</div>
+      <div class="phase-card-title">History &amp; Identity</div>
+      <div class="phase-card-dur">The big picture of Muslim civilization</div>
+      <div class="phase-row"><strong>Month 5:</strong> Lost Islamic History (Alkhateeb) — best single-volume Islamic history for a modern reader.</div>
+      <div class="phase-row"><strong>Month 6:</strong> Destiny Disrupted (Ansary) — world history told from the Muslim center. Completely shifts your frame.</div>
+      <div class="phase-row"><strong>Month 7:</strong> Orientalism (Edward Said) — cornerstone of understanding mental colonization.</div>
+      <div class="phase-row"><strong>Month 8:</strong> The Wretched of the Earth (Fanon) — psychology of colonized peoples. Maps onto the Muslim identity crisis exactly.</div>
+      <div class="phase-row"><strong>Month 9:</strong> The House of Wisdom (al-Khalili) — how Islam gave Europe the Renaissance.</div>
+      <div class="phase-row"><strong>Month 10:</strong> The Muqaddimah (Ibn Khaldun) — civilizational rise and fall theory. Still unmatched.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Phase 3 — Mastery (months 11–18)</div>
+  <div class="phases-grid">
+    <div class="phase-card">
+      <div class="phase-card-label">Pillar 8 &amp; 9</div>
+      <div class="phase-card-title">Geopolitics &amp; Rhetoric</div>
+      <div class="phase-card-dur">The full political &amp; communication framework</div>
+      <div class="phase-row"><strong>Month 11:</strong> The Grand Chessboard (Brzezinski) — US global strategy and why the Muslim world is targeted.</div>
+      <div class="phase-row"><strong>Month 12:</strong> Confessions of an Economic Hit Man (Perkins) — how nations are economically enslaved.</div>
+      <div class="phase-row"><strong>Month 13:</strong> Manufacturing Consent (Chomsky) — the propaganda model of media and information control.</div>
+      <div class="phase-row"><strong>Month 14:</strong> Made to Stick + Talk Like TED — the science of making ideas unforgettable. Then practice daily.</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-label">Advanced Islamic</div>
+      <div class="phase-card-title">The Synthesis</div>
+      <div class="phase-card-dur">Become original — not just a reader</div>
+      <div class="phase-row"><strong>Month 15:</strong> Reconstruction of Religious Thought in Islam (Iqbal) — the supreme work. Read slowly. Then read again.</div>
+      <div class="phase-row"><strong>Month 16:</strong> Incoherence of the Philosophers (Al-Ghazali) — rational Islamic theology at its peak.</div>
+      <div class="phase-row"><strong>Month 17:</strong> Tadabbur-e-Quran (Islahi) — the internal architecture of the Quran's surahs revealed.</div>
+      <div class="phase-row"><strong>Month 18:</strong> Ihya Ulum al-Din (Al-Ghazali) — the bridge between external practice and spiritual psychology.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Recommended yearly order</div>
+  <div class="year-grid">
+    <div class="year-card">
+      <div class="year-label">Year 1</div>
+      <div class="year-focus">Quran + Seerah</div>
+      <div class="year-note">Everything else comes from this. Don't skip.</div>
+    </div>
+    <div class="year-card">
+      <div class="year-label">Year 2</div>
+      <div class="year-focus">Psychology + Critical Thinking</div>
+      <div class="year-note">The lens to read the world with clarity.</div>
+    </div>
+    <div class="year-card">
+      <div class="year-label">Year 3</div>
+      <div class="year-focus">Islamic History + Identity</div>
+      <div class="year-note">Know where you came from and what was taken.</div>
+    </div>
+    <div class="year-card">
+      <div class="year-label">Year 4</div>
+      <div class="year-focus">Geopolitics + Synthesis</div>
+      <div class="year-note">Apply the full framework. Begin teaching others.</div>
+    </div>
+  </div>
+
+  <div class="golden-box">
+    <div class="golden-box-label">The Sahil Adeem Method</div>
+    <div class="golden-box-text">"Read 1 book. Summarise it out loud in 3 minutes. Write 500 words connecting it to a Quran verse. Then move on. His power is not that he read 200 books — it's that he built a unified framework where every book talks to every other book. Always ask: how does this connect to everything I already know? Reading without speaking and writing produces no mastery."</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ QURAN -->
+<div class="panel" id="panel-quran">
+  <p class="section-intro">The Quran is Sahil Adeem's primary reference for everything — psychology, leadership, science, politics. He reads it analytically, not ritually. Every other book in this curriculum is commentary on it. Start here before anything else.</p>
+  <div id="pillars-quran"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ SEERAH -->
+<div class="panel" id="panel-seerah">
+  <p class="section-intro">Sahil Adeem studies the Prophet's ﷺ life as a case study in leadership, psychology, and statecraft — not just pious history. Read every Seerah book asking: "What does this teach about human nature, governance, and change?"</p>
+  <div id="pillars-seerah"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PSYCHOLOGY -->
+<div class="panel" id="panel-psych">
+  <p class="section-intro">Sahil Adeem bridges Islamic concepts of nafs, kibr, riya, and tazkiyah with modern behavioral psychology. His goal is to give Muslims the psychological language to understand themselves. Study these to do the same.</p>
+  <div id="pillars-psych"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ SCIENCE -->
+<div class="panel" id="panel-science">
+  <p class="section-intro">Strategy: read the atheist arguments first — understand them deeply, cold, in full detail. Then read the scientific and philosophical counterarguments. You cannot rebut what you haven't understood. Know Dawkins better than his own followers do.</p>
+  <div id="pillars-science"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PHILOSOPHY -->
+<div class="panel" id="panel-phil">
+  <p class="section-intro">Master the Western philosophical tradition to rebut it — then master the Islamic tradition to offer the alternative. The goal is to articulate a coherent rational Islamic worldview using philosophy's own tools against it.</p>
+  <div id="pillars-phil"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ HISTORY -->
+<div class="panel" id="panel-history">
+  <p class="section-intro">Sahil Adeem constantly references how Muslims went from intellectual global leadership to colonial subjugation. You must know this story well — not as a victim narrative, but as a strategic analysis of civilizational rise and fall.</p>
+  <div id="pillars-history"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ IDENTITY -->
+<div class="panel" id="panel-identity">
+  <p class="section-intro">Sahil Adeem's central concept of "mental colonization" draws directly from this body of work. Fanon, Said, and the decolonial thinkers provide the diagnosis. The Islamic thinkers — especially Iqbal — provide the cure. Read in this order.</p>
+  <div id="pillars-identity"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ GEOPOLITICS -->
+<div class="panel" id="panel-geopolitics">
+  <p class="section-intro">Sahil Adeem connects the dots between Western foreign policy, economic systems, and the subjugation of the Muslim world. He speaks to a big picture — you need to understand that picture in full. These books build it systematically.</p>
+  <div id="pillars-geopolitics"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ COMM -->
+<div class="panel" id="panel-comm">
+  <p class="section-intro">Sahil Adeem's power is not just what he knows — it's how he delivers it. He speaks without notes for hours, connects concepts in real time, and holds crowds by the strength of his conviction. These books teach the mechanics of that skill.</p>
+  <div id="pillars-comm"></div>
+</div>
+
+</main>
+
+<footer class="footer">
+  Built for relentless study · 1 hour a day · 18 months to mastery
+</footer>
+
+<script>
+const DATA = {
+  quran: {
+    pillars: [
+      {
+        id: 1, icon: "🕌", title: "Quran & Islamic Foundations",
+        color: "#C8961E", accent: "#F5C842", phase: "FOUNDATION",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "The Quran", author: "Sahih International / Muhammad Asad translation", note: "Read completely in English first. Mark every question. Keep a reflection journal. This is the source text — everything else is commentary on it." },
+            { title: "Introduction to the Sciences of the Quran", author: "Yasir Qadhi", note: "How the Quran was revealed, compiled, preserved, and interpreted. Without this framework you are reading without context — like reading Shakespeare without knowing English history." },
+            { title: "The Quran — A New Translation", author: "Muhammad Asad", note: "The most intellectually analytical translation available. Asad's footnotes directly connect Quran to science, reason, and philosophy. Sahil Adeem's style of reasoning mirrors this approach." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "Tafhim ul-Quran (6 volumes)", author: "Syed Abul A'la Maududi", note: "Complete Tafsir with social, political, and rational commentary. Essential for understanding the Quran applied to modern society, governance, and contemporary challenges." },
+            { title: "Ma'ariful Quran (8 volumes)", author: "Mufti Muhammad Shafi", note: "Traditional comprehensive Tafsir in English — covers fiqh, history, and spiritual dimensions. Balances Maududi's rational approach with the classical scholarly tradition." },
+            { title: "The Bible, The Quran and Science", author: "Maurice Bucaille", note: "A French surgeon's systematic comparison. Foundation for science-based Islamic arguments and comparative religious discussions. A tool Sahil Adeem uses constantly." },
+            { title: "Sahih Bukhari + Sahih Muslim", author: "Compiled editions", note: "The two most authentic Sunni Hadith collections. Read both alongside your Tafsir study to understand the Quranic context from the Prophet's ﷺ own application." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "Tadabbur-e-Quran", author: "Amin Ahsan Islahi", note: "The gold standard of thematic Quran reflection in Urdu. Studies the internal structure (nazm) of surahs. Completely transforms how you perceive the Quran's architecture and coherence." },
+            { title: "Reconstruction of Religious Thought in Islam", author: "Muhammad Iqbal", note: "The supreme work reconciling Islamic theology with modern philosophy and science. Sahil Adeem's entire intellectual style is downstream of Iqbal. Read this slowly — multiple times." },
+            { title: "Ihya Ulum al-Din (Revival of Religious Sciences)", author: "Imam Al-Ghazali", note: "The bridge between external Islamic practice and internal spiritual psychology. Links directly to shadow work, nafs, and tazkiyah — the psychological dimension of Islam." }
+          ]}
+        ]
+      }
+    ]
+  },
+  seerah: {
+    pillars: [
+      {
+        id: 2, icon: "📖", title: "Seerah — Life of the Prophet ﷺ",
+        color: "#1B6CA8", accent: "#4CA3DD", phase: "CORE",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "The Sealed Nectar (Al-Raheeq Al-Makhtum)", author: "Safiur-Rahman Mubarakpuri", note: "Award-winning, most widely read Seerah — directly recommended by Sahil Adeem. Read it as a case study in leadership, psychology, and community building — not just history." },
+            { title: "Muhammad: His Life Based on Earliest Sources", author: "Martin Lings", note: "The most beautifully written Seerah in English — poetic and deeply spiritual. Best for understanding the emotional and human dimension of the Prophet ﷺ." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "Seerat e Habib — Al Noor", author: "Sheikh Abu Bakr al-Jaza'iri", note: "Directly recommended by Sahil Adeem. Classical and thorough — reads the Seerah through the lens of Islamic character and moral development." },
+            { title: "In the Footsteps of the Prophet", author: "Tariq Ramadan", note: "Modern, reflective — great for leadership and spirituality lessons. Bridges classical Seerah with contemporary Muslim challenges and political situations." },
+            { title: "The Life of Muhammad", author: "Ibn Hisham / Alfred Guillaume (trans.)", note: "The original earliest Seerah — the primary historical source from which all other Seerahs draw. Go back to first-person accounts at this stage." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "Muhammad: Prophet and Statesman", author: "W. Montgomery Watt", note: "Academic Western analysis. Essential for intellectual engagement with critics — you must understand how non-Muslim scholars study the Prophet ﷺ to engage and rebut them." },
+            { title: "The Prophet of Mercy", author: "Abu al-Hassan Ali al-Nadwi", note: "Focuses on the psychological and emotional dimension of the Prophet's ﷺ mercy — powerful for the parenting, family, and community topics Sahil Adeem covers constantly." },
+            { title: "Muhammad: A Prophet for Our Time", author: "Karen Armstrong", note: "Western liberal sympathetic analysis. Read to understand and engage with secular progressive framings of Islam — know the argument before you engage with it." }
+          ]}
+        ]
+      }
+    ]
+  },
+  psych: {
+    pillars: [
+      {
+        id: 3, icon: "🧠", title: "Behavioral Psychology & Neuroscience",
+        color: "#7B2FBE", accent: "#B57BEE", phase: "INTEGRATION",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "Man's Search for Meaning", author: "Viktor Frankl", note: "Logotherapy from a Holocaust survivor. Bridges Islamic concepts of purpose (maqsad) with existential psychology. Short, powerful, and completely transformative — read this first." },
+            { title: "Attached", author: "Amir Levine & Rachel Heller", note: "Attachment theory made practical. The foundation for understanding how childhood bonds shape adult behavior — the backbone of Sahil Adeem's parenting and family framework." },
+            { title: "Thinking, Fast and Slow", author: "Daniel Kahneman", note: "System 1 vs System 2 thinking. Essential for understanding why people believe what they believe and how to change minds. Every argument Sahil Adeem makes relies on this distinction." },
+            { title: "Emotional Intelligence", author: "Daniel Goleman", note: "Framework for understanding emotions and leadership. EQ over IQ — the foundation of his 'superior psychology' concept and why emotional mastery matters more than raw intellect." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "The Body Keeps the Score", author: "Bessel van der Kolk", note: "How trauma is stored in the body and nervous system. Links directly to Islamic concepts of spiritual disease and explains why regular salah can be genuinely healing — not just ritual." },
+            { title: "Behave: The Biology of Humans", author: "Robert Sapolsky", note: "Why humans do what they do — bridges neuroscience, social behavior, and religion. The most comprehensive single-volume account of human nature available." },
+            { title: "Modern Man in Search of a Soul", author: "Carl Jung", note: "Jung's accessible introduction to his thought. Covers the unconscious, dreams, and spiritual meaning — the essential bridge between modern psychology and religious tradition." },
+            { title: "In the Realm of Hungry Ghosts", author: "Gabor Maté", note: "Addiction, trauma, and the compulsive self. Powerful for Sahil Adeem's talks on digital addiction and its spiritual consequences for Muslim youth." },
+            { title: "Influence: The Psychology of Persuasion", author: "Robert Cialdini", note: "How minds are moved — connects to understanding propaganda, media manipulation, and psychological warfare on Muslim identity. Essential for his framework on mental colonization." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "The Archetypes and the Collective Unconscious", author: "Carl Jung", note: "Jung's theory of the Shadow, Persona, and Self. Link these archetypes directly to Islamic spiritual states — the nafs al-ammara, nafs al-lawwama, nafs al-mutma'inna." },
+            { title: "Childhood and Society", author: "Erik Erikson", note: "The 8 stages of psychosocial development. Gives developmental timelines for parenting and explains the identity crisis in Muslim youth that is central to Sahil Adeem's work." },
+            { title: "The Brain That Changes Itself", author: "Norman Doidge", note: "Neuroplasticity — the Quran's constant call to reflect, change, and grow is literally wired into the biology of the brain. Powerful for Islamic argumentation about human potential." },
+            { title: "Incognito: Secret Lives of the Brain", author: "David Eagleman", note: "Consciousness, free will, and the subconscious. Connects to the Islamic theology of nafs and how much of human behavior is driven by forces below conscious awareness." }
+          ]}
+        ]
+      }
+    ]
+  },
+  science: {
+    pillars: [
+      {
+        id: 4, icon: "🔬", title: "Science & Apologetics",
+        color: "#C0392B", accent: "#E74C3C", phase: "DEFENCE",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "The God Delusion", author: "Richard Dawkins", note: "The most influential modern atheist text. Know every argument cold — mark every logical fallacy and weak point. Your rebuttal material lives here. You must have read this before engaging atheists." },
+            { title: "The Selfish Gene", author: "Richard Dawkins", note: "The scientific foundation of materialist evolution. Understand the meme theory and gene-centred view of life before you critique it — know the opponent's strongest position." },
+            { title: "A Brief History of Time", author: "Stephen Hawking", note: "Cosmology baseline. Understand the Big Bang, singularity, and Hawking's no-boundary proposal before engaging in any God-of-the-gaps debates. Don't argue what you haven't studied." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "The Language of God", author: "Francis Collins", note: "Director of the Human Genome Project explains his belief in God. Devastating rebuttal because he is an elite scientist — not a creationist preacher. This is the format Sahil Adeem uses." },
+            { title: "There Is a God", author: "Antony Flew", note: "The most famous atheist philosopher of the 20th century recounts why he accepted theism. The intellectual journey every serious Muslim should be able to articulate fluently." },
+            { title: "Darwin's Black Box", author: "Michael Behe", note: "Biochemist's case for irreducible complexity. The scientific argument against macroevolution at the molecular level — peer-reviewed and difficult to dismiss without engaging the evidence." },
+            { title: "The Bible, The Quran and Science", author: "Maurice Bucaille", note: "A French surgeon's systematic comparison of religious texts with modern science. Foundation for science-based dawah and the framework Sahil Adeem deploys in debates." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "Signature in the Cell", author: "Stephen Meyer", note: "Information theory applied to DNA. Argues the digital code in DNA requires an intelligent source. Rigorous, comprehensive, and essentially impossible to dismiss without engaging seriously." },
+            { title: "The Fine-Tuned Universe", author: "Alister McGrath", note: "The cosmological argument from fine-tuning, handled by an Oxford theologian who is also a molecular biologist. Scientifically airtight and intellectually formidable." },
+            { title: "God and the New Physics", author: "Paul Davies", note: "Quantum mechanics and consciousness — what modern physics actually implies about the nature of reality and the possibility of God. Takes the question seriously from inside physics." }
+          ]}
+        ]
+      }
+    ]
+  },
+  phil: {
+    pillars: [
+      {
+        id: 5, icon: "⚖️", title: "Philosophy & Logic",
+        color: "#8E44AD", accent: "#BB8FEB", phase: "FOUNDATION",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "Sophie's World", author: "Jostein Gaarder", note: "History of philosophy as a novel — from Socrates to Sartre in readable, engaging form. The best possible entry point. Read this before any primary philosophical texts." },
+            { title: "Being Logical", author: "D.Q. McInerny", note: "The most practical guide to formal logic. Syllogisms, fallacies, and valid argument construction. Train with this until it becomes instinct — it is the weapon Sahil Adeem deploys in every debate." },
+            { title: "Mere Christianity", author: "C.S. Lewis", note: "The finest example of rational apologetics in the 20th century. Even though Christian, the logical structure and rhetorical architecture is a masterclass worth studying and replicating." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "Thus Spoke Zarathustra", author: "Friedrich Nietzsche", note: "Death of God, will to power, eternal return. The intellectual foundation of modern secular nihilism. You must know Nietzsche's strongest arguments to refute them with precision, not just emotion." },
+            { title: "The Republic", author: "Plato", note: "Justice, the ideal state, the allegory of the cave. Plato's ideas about truth and the soul have direct parallels in Islamic thought — and understanding them makes you a stronger defender of Islamic philosophy." },
+            { title: "The Incoherence of the Philosophers", author: "Imam Al-Ghazali", note: "Al-Ghazali dismantles Aristotelian and Neoplatonic philosophy using their own methods. The greatest work of rational Islamic theology — the original and most powerful philosophical rebuttal." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "Reconstruction of Religious Thought in Islam", author: "Muhammad Iqbal", note: "Iqbal responds to Kant, Hegel, Bergson, and Nietzsche from within Islamic philosophy. The most important modern Islamic philosophical text — the key to understanding Sahil Adeem's entire worldview." },
+            { title: "Nicomachean Ethics", author: "Aristotle", note: "The foundation of virtue ethics and eudaimonia (flourishing). Compare directly with Islamic concepts of ihsan and the Quranic purpose of human life — the parallels are striking and debatable." },
+            { title: "Beyond Good and Evil", author: "Friedrich Nietzsche", note: "Master morality vs slave morality — the deepest philosophical challenge to Islamic ethics. You must be able to rebut this with precision and depth, not just dismissal or emotion." }
+          ]}
+        ]
+      }
+    ]
+  },
+  history: {
+    pillars: [
+      {
+        id: 6, icon: "🏛️", title: "Islamic History & Civilization",
+        color: "#D35400", accent: "#F39C12", phase: "HERITAGE",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "Lost Islamic History", author: "Firas Alkhateeb", note: "Best single-volume Islamic history for a modern reader. From the Prophet ﷺ to today — covers the Golden Age, decline, and colonialism concisely. This is your first history book, full stop." },
+            { title: "Destiny Disrupted", author: "Tamim Ansary", note: "World history told from the Muslim perspective. Fundamental for understanding why the Muslim world and the West see history so differently — completely shifts your frame of reference." },
+            { title: "The Crusades Through Arab Eyes", author: "Amin Maalouf", note: "The Crusades from primary Arab sources — shifts the entire narrative. Builds the critical habit of seeking non-Western historical perspectives on every major event." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "The House of Wisdom", author: "Jim al-Khalili", note: "How Islam gave Europe the Renaissance through science, mathematics, and astronomy. The factual proof that Muslim civilization was once the global intellectual center of the world." },
+            { title: "When Baghdad Ruled the Muslim World", author: "Hugh Kennedy", note: "The Abbasid Caliphate at its peak — science, philosophy, culture, governance. What the summit of Muslim civilization actually looked like in practice, not mythology." },
+            { title: "A History of the Arab Peoples", author: "Albert Hourani", note: "Sweeping history from the 7th century to modern times. Required reading for any serious student of the Muslim world who wants to engage in geopolitical discussions with authority." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "The Muqaddimah", author: "Ibn Khaldun", note: "14th century sociological masterpiece. His cyclical theory of civilizational rise and fall remains unmatched today. Sahil Adeem applies this framework constantly — you must have read it." },
+            { title: "The Venture of Islam (3 volumes)", author: "Marshall G.S. Hodgson", note: "The most comprehensive scholarly history of Islamic civilization ever written. Read when you're ready for serious academic depth — this is the definitive reference." },
+            { title: "The Crisis of Islamic Civilization", author: "Ali Allawi", note: "Why Muslim civilization collapsed from within — honest, brutal self-assessment. Essential for anyone who wants to be an agent of Muslim intellectual revival rather than a nostalgic defender." }
+          ]}
+        ]
+      }
+    ]
+  },
+  identity: {
+    pillars: [
+      {
+        id: 7, icon: "🌍", title: "Muslim Identity & Decolonization",
+        color: "#1F7A4D", accent: "#2ECC71", phase: "AWAKENING",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "Orientalism", author: "Edward Said", note: "How the West constructed a false image of the East to justify domination. The cornerstone of decolonial thought. Essential for understanding media bias, academic framing, and mental colonization." },
+            { title: "The Wretched of the Earth", author: "Frantz Fanon", note: "Psychology of colonized peoples — the inferiority complex explained with devastating clarity. Directly maps onto the Muslim identity crisis that Sahil Adeem speaks to in every lecture." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "Black Skin, White Masks", author: "Frantz Fanon", note: "How colonized minds internalize self-hatred. Directly applies to Pakistani and Muslim youth who reject their own identity in favor of Western approval and validation." },
+            { title: "Covering Islam", author: "Edward Said", note: "How Western media frames and distorts Islam — the media warfare analysis. Essential for Sahil Adeem's discussions of Islamophobia and why the Muslim image is what it is globally." },
+            { title: "Self and Sovereignty", author: "Ayesha Jalal", note: "Muslim political identity in South Asia — the deep colonial history of Pakistan. Gives historical depth and specificity to Sahil Adeem's Pakistani-Muslim intellectual framework." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "Islam and the Future of Tolerance", author: "Sam Harris & Maajid Nawaz", note: "Read to understand and counter the secular reformist argument. This is exactly the type of thinking Sahil Adeem directly engages and rejects — know it well enough to rebut it precisely." },
+            { title: "Reconstruction of Religious Thought in Islam", author: "Muhammad Iqbal", note: "The Islamic answer to modernity — from within Islam's own philosophical tradition. Iqbal's answer to colonization of the mind remains the most powerful available. Read this twice." },
+            { title: "Islam and the Secular State", author: "Abdullahi An-Na'im", note: "How to navigate modernity without abandoning Islamic values. A different answer from Iqbal — reading both gives you the full spectrum of Muslim responses to secular modernity." }
+          ]}
+        ]
+      }
+    ]
+  },
+  geopolitics: {
+    pillars: [
+      {
+        id: 8, icon: "🌐", title: "Geopolitics & Current Affairs",
+        color: "#2C3E50", accent: "#95A5A6", phase: "STRATEGY",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "The Grand Chessboard", author: "Zbigniew Brzezinski", note: "US global strategy explained by a key American strategist — essential to understand why the Muslim world is targeted geopolitically. Read first before any other geopolitics book." },
+            { title: "Confessions of an Economic Hit Man", author: "John Perkins", note: "How nations are economically enslaved through debt and financial institutions. Follow the money in Muslim-majority countries — the mechanism behind modern economic subjugation." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "The Clash of Civilizations", author: "Samuel Huntington", note: "Read to understand — and systematically critique — Western framing of Islam as the civilizational enemy. This is the framework driving Western foreign policy. Know it to challenge it precisely." },
+            { title: "Who Rules the World?", author: "Noam Chomsky", note: "US foreign policy exposed by America's most prominent dissident intellectual. Essential for understanding Western-Muslim power dynamics from a credible internal Western critic." },
+            { title: "Factfulness", author: "Hans Rosling", note: "How data is weaponized and systematically misread. Critical for media literacy — you need this to distinguish genuine analysis from propaganda in both directions, including from within Islam." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "Manufacturing Consent", author: "Noam Chomsky & Edward Herman", note: "The propaganda model of media — how consent is manufactured in democratic societies. Critical for understanding information control and the mental colonization Sahil Adeem describes." },
+            { title: "The Shock Doctrine", author: "Naomi Klein", note: "How crises are exploited to impose economic systems. Explains structural patterns visible across Muslim-majority countries after colonialism, war, and IMF intervention." },
+            { title: "The Age of Surveillance Capitalism", author: "Shoshana Zuboff", note: "How data and technology are used to control human behavior — psychological warfare 2.0. Connects to Sahil Adeem's arguments about social media, Muslim youth, and identity destruction." }
+          ]}
+        ]
+      }
+    ]
+  },
+  comm: {
+    pillars: [
+      {
+        id: 9, icon: "🎙️", title: "Speaking, Rhetoric & Communication",
+        color: "#16607A", accent: "#1ABC9C", phase: "OUTPUT",
+        resources: [
+          { tier: "Start Here", books: [
+            { title: "Thank You for Arguing", author: "Jay Heinrichs", note: "Modern guide to classical rhetoric — logos, ethos, pathos. The most readable entry into the art of persuasion. Read this first — it changes how you listen to every single speech afterwards." },
+            { title: "Made to Stick", author: "Chip & Dan Heath", note: "Why some ideas survive and others die. The SUCCESs framework — Simple, Unexpected, Concrete, Credible, Emotional, Story. Transforms how you construct arguments that people actually remember." },
+            { title: "The Art of Public Speaking", author: "Dale Carnegie", note: "The classic foundation of delivery. Memory, voice, presence, handling nervousness. Still the most practical guide to physical speaking after 100 years of publication." }
+          ]},
+          { tier: "Deep Dive", books: [
+            { title: "Talk Like TED", author: "Carmine Gallo", note: "Study of the 9 elements in the world's most-watched talks — passion, novelty, visuals, shock, humour. A practical blueprint for structuring talks of any length and on any topic." },
+            { title: "Wired for Story", author: "Lisa Cron", note: "Why the brain craves narrative. How to build stories that create tension and forward momentum — the mechanics behind great Islamic storytelling the way Sahil Adeem does it." },
+            { title: "Never Split the Difference", author: "Chris Voss", note: "FBI hostage negotiation as persuasion masterclass. Tactical empathy, mirroring, labelling emotions. Directly applicable to live Q&A responses and debate settings." }
+          ]},
+          { tier: "Advanced", books: [
+            { title: "Rhetoric", author: "Aristotle", note: "The original source — logos, ethos, pathos, enthymemes, and the syllogism in public discourse. Everything modern rhetoric is built on. Read this after you've practiced speaking for a year." },
+            { title: "On the Sublime", author: "Longinus", note: "What elevates language from good to sublime — grandeur of thought, passion, figures of speech, diction, arrangement. The secret behind the ability to speak for 4 hours without notes." }
+          ]}
+        ],
+        extra: `
+          <div class="res-box" style="margin-top:20px">
+            <h4>Daily speaking practice — non-negotiable</h4>
+            <div class="res-item">Record a 3-minute voice note every day explaining one concept you studied that week. No notes. Watch it back. Fix one thing. This is how the skill is built — not by reading about it.</div>
+            <div class="res-item">Summarise every book you finish in a 3-minute oral summary the same day. No notes. Forces real comprehension over passive reading. If you cannot say it, you do not know it.</div>
+            <div class="res-item">Study transcripts of great speakers — Iqbal's Allahabad Address, Churchill's war speeches, Feynman's lectures. Analyse what they do structurally, not just emotionally.</div>
+            <div class="res-item">Find or form a debate circle. Argue both sides of every major topic you study. Sahil Adeem's sharpness comes from being challenged constantly — seek out serious disagreement.</div>
+          </div>
+          <div class="golden-box" style="margin-top:14px">
+            <div class="golden-box-label">The most underrated practice</div>
+            <div class="golden-box-text">After reading each book in this curriculum, write a 500-word essay connecting it to a Quran verse. Then record yourself delivering the core argument in 3 minutes. Most people read. Very few synthesise and speak. That gap between reader and speaker is exactly where Sahil Adeem lives — and it can only be closed by daily practice, not more reading.</div>
+          </div>
+        `
+      }
+    ]
+  }
+};
+
+const tierMeta = {
+  "Start Here":  { bg: "rgba(26,74,26,0.5)", border: "#2ECC71", text: "#7ddb8a", badge: "#27AE60" },
+  "Deep Dive":   { bg: "rgba(26,42,74,0.5)", border: "#3498DB", text: "#74b4e8", badge: "#2980B9" },
+  "Advanced":    { bg: "rgba(58,26,74,0.5)", border: "#9B59B6", text: "#c08de0", badge: "#8E44AD" }
+};
+
+const tipText = {
+  "Start Here": "Read these first. Don't skip. They give you the intellectual scaffolding everything else hangs on. If you haven't read these, you're not ready for the next tier.",
+  "Deep Dive":  "Take detailed notes as you read. Connect these books back to the Quran and the 'Start Here' books. Look for patterns. Ask: where have I seen this idea before?",
+  "Advanced":   "At this stage you should be writing essays, giving talks, or teaching others. Reading without output produces no mastery. For every book here, produce something."
+};
+
+function buildPillars(section, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const sectionData = DATA[section];
+  if (!sectionData) return;
+
+  sectionData.pillars.forEach(pillar => {
+    const wrap = document.createElement('div');
+    wrap.id = 'detail-' + containerId + '-' + pillar.id;
+
+    const header = document.createElement('div');
+    header.className = 'pillar-btn';
+    header.style.setProperty('--open-color', pillar.color);
+    header.style.marginBottom = '0';
+    header.innerHTML = `
+      <div class="pillar-top-line"></div>
+      <span class="pillar-icon">${pillar.icon}</span>
+      <div class="pillar-phase" style="color:${pillar.color}">${pillar.phase}</div>
+      <div class="pillar-title">${pillar.title}</div>
+    `;
+
+    const detail = document.createElement('div');
+    detail.className = 'detail-wrap';
+    detail.style.setProperty('--detail-color', pillar.color);
+    detail.style.setProperty('--detail-color-dim', pillar.color + '33');
+    detail.style.display = 'none';
+
+    let currentTier = pillar.resources[0].tier;
+
+    function renderDetail() {
+      const tm = tierMeta[currentTier];
+      detail.innerHTML = `
+        <div class="detail-header" style="background:linear-gradient(135deg,${pillar.color}15,${pillar.color}05)">
+          <span class="detail-icon">${pillar.icon}</span>
+          <div>
+            <div class="detail-eyebrow" style="color:${pillar.accent}">Pillar ${pillar.id} — ${pillar.phase}</div>
+            <div class="detail-title">${pillar.title}</div>
+          </div>
+        </div>
+        <div class="tier-tabs">
+          ${pillar.resources.map(r => `
+            <button class="tier-btn ${r.tier === currentTier ? 'active' : ''}"
+              data-tier="${r.tier}"
+              style="--tier-color:${tierMeta[r.tier].border};--tier-text:${tierMeta[r.tier].text}">
+              ${r.tier}
+            </button>
+          `).join('')}
+        </div>
+        <div class="books-wrap">
+          ${(() => {
+            const res = pillar.resources.find(r => r.tier === currentTier);
+            return res.books.map((b, i) => `
+              <div class="book-item" style="background:${tm.bg};border:1px solid ${tm.border}33;border-left:3px solid ${tm.border}">
+                <div class="book-num" style="background:${tm.badge}">${String(i+1).padStart(2,'0')}</div>
+                <div>
+                  <div class="book-title-text">${b.title}</div>
+                  <div class="book-author-text" style="color:${tm.text}">${b.author}</div>
+                  <div class="book-note-text">${b.note}</div>
+                </div>
+              </div>
+            `).join('');
+          })()}
+          <div class="tier-tip">
+            <div class="tier-tip-label">Study tip for this tier</div>
+            <div class="tier-tip-text">${tipText[currentTier]}</div>
+          </div>
+          ${pillar.extra || ''}
+        </div>
+      `;
+
+      detail.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTier = btn.dataset.tier;
+          renderDetail();
+        });
+      });
+    }
+
+    let open = false;
+    header.addEventListener('click', () => {
+      open = !open;
+      header.classList.toggle('open', open);
+      if (open) {
+        renderDetail();
+        detail.style.display = 'block';
+        detail.style.animation = 'none';
+        requestAnimationFrame(() => {
+          detail.style.animation = 'slideDown 0.22s ease';
+        });
+      } else {
+        detail.style.display = 'none';
+      }
+    });
+
+    wrap.appendChild(header);
+    wrap.appendChild(detail);
+    container.appendChild(wrap);
+  });
+}
+
+// Build all sections
+buildPillars('quran', 'pillars-quran');
+buildPillars('seerah', 'pillars-seerah');
+buildPillars('psych', 'pillars-psych');
+buildPillars('science', 'pillars-science');
+buildPillars('phil', 'pillars-phil');
+buildPillars('history', 'pillars-history');
+buildPillars('identity', 'pillars-identity');
+buildPillars('geopolitics', 'pillars-geopolitics');
+buildPillars('comm', 'pillars-comm');
+
+// Nav switching
+document.getElementById('nav').addEventListener('click', e => {
+  const btn = e.target.closest('.nav-btn');
+  if (!btn) return;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// PWA install prompt
+let deferredPrompt = null;
+const installBar = document.getElementById('install-bar');
+const installBtn = document.getElementById('install-btn');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBar.style.display = 'flex';
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBar.style.display = 'none';
+});
+
+window.addEventListener('appinstalled', () => {
+  installBar.style.display = 'none';
+  deferredPrompt = null;
+});
+
+// Service worker for PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
