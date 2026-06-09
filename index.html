@@ -353,24 +353,96 @@
     color: var(--text4); font-size: 12px; letter-spacing: 0.5px;
   }
 
+  /* ── TRACKS GRID (daily blocks) ── */
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
   /* ── MOBILE ── */
-  @media (max-width: 600px) {
-    .header { padding: 36px 18px 28px; }
-    .main { padding: 24px 14px 60px; }
-    .pillar-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .pillar-btn { padding: 14px 12px; }
-    .pillar-icon { font-size: 20px; margin-bottom: 8px; }
+  @media (max-width: 680px) {
+    /* layout */
+    .header { padding: 32px 16px 24px; }
+    .header h1 { font-size: 22px; }
+    .header-sub { font-size: 12px; }
+    .phase-strip { gap: 4px; margin-top: 18px; }
+    .phase-pill { font-size: 8px; padding: 2px 6px; }
+    .main { padding: 18px 12px 60px; }
+
+    /* nav — scrollable row, smaller text */
+    .nav-inner { gap: 2px; padding: 8px 12px; }
+    .nav-btn { font-size: 11px; padding: 6px 10px; }
+
+    /* daily track cards — STACK vertically */
+    .tracks-grid { grid-template-columns: 1fr; gap: 12px; }
+    .daily-card { padding: 18px 16px; }
+    .daily-card h2 { font-size: 11px; letter-spacing: 3px; margin-bottom: 14px; }
+    .time-slot { font-size: 10px; min-width: 58px; }
+    .time-desc { font-size: 12px; }
+
+    /* roadmap intro */
+    .roadmap-intro { font-size: 12px; padding: 10px 12px; }
+
+    /* phases grid — single column */
     .phases-grid { grid-template-columns: 1fr; }
-    .detail-header { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .detail-icon { font-size: 26px; }
-    .detail-title { font-size: 17px; }
+    .phase-card { padding: 14px; }
+    .phase-card-title { font-size: 14px; }
+    .phase-row { font-size: 12px; }
+
+    /* year grid — 2 cols on mobile is fine */
+    .year-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .year-card { padding: 12px 10px; }
+    .year-focus { font-size: 12px; }
+    .year-note { font-size: 10px; }
+
+    /* pillar buttons — 2 columns */
+    .pillar-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pillar-btn { padding: 12px 10px; border-radius: 8px; }
+    .pillar-icon { font-size: 18px; margin-bottom: 6px; }
+    .pillar-phase { font-size: 9px; letter-spacing: 1.5px; }
+    .pillar-title { font-size: 12px; }
+
+    /* expanded detail */
+    .detail-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+    .detail-icon { font-size: 24px; }
+    .detail-title { font-size: 16px; }
+    .detail-eyebrow { font-size: 9px; }
+
+    /* tier tabs */
+    .tier-tabs { padding: 0 12px; }
+    .tier-btn { font-size: 11px; padding: 11px 12px 10px; }
+
+    /* book cards */
+    .books-wrap { padding: 14px 12px; }
+    .book-item { padding: 12px 14px; gap: 10px; }
+    .book-title-text { font-size: 14px; }
+    .book-author-text { font-size: 11px; }
+    .book-note-text { font-size: 11px; }
+    .book-num { font-size: 9px; padding: 2px 6px; }
+
+    /* section intro */
+    .section-intro { font-size: 12px; padding: 10px 12px; }
+
+    /* golden box */
+    .golden-box { padding: 14px 16px; }
+    .golden-box-text { font-size: 12px; }
+
+    /* tier tip */
+    .tier-tip { padding: 10px 12px; }
+    .tier-tip-text { font-size: 12px; }
+
+    /* res box */
+    .res-box { padding: 12px; }
+    .res-item { font-size: 11px; }
   }
 </style>
 </head>
 <body>
 
 <!-- INSTALL BAR -->
-<div id="install-bar" style="display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#1a1508;border-bottom:1px solid #C8961E44;">
+<div id="install-bar" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#1a1508;border-bottom:1px solid #C8961E44;flex-wrap:wrap;">
   <div style="display:flex;align-items:center;gap:10px;">
     <img src="icon-192.png" style="width:28px;height:28px;border-radius:6px;" alt="">
     <span style="font-size:13px;color:#C8B898;font-family:Georgia,serif;">Install as app — works offline too</span>
@@ -423,7 +495,7 @@
   </p>
 
   <!-- TWO BLOCKS SIDE BY SIDE -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;">
+  <div class="tracks-grid">
 
     <!-- BLOCK 1 — ISLAMIC TRACK -->
     <div class="daily-card" style="margin-bottom:0;border-color:#C8961E44;position:relative;overflow:hidden;">
